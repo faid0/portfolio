@@ -1,13 +1,13 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import PageIntro from "../components/PageIntro.astro";
 ---
 
 <BaseLayout title="Privacy Policy">
-  <section class="page-section max-w-3xl pt-8 md:pt-14">
-    <p class="section-label">Privacy policy</p>
-    <h1 class="section-title">Privacy Policy</h1>
+  <section class="reading-width">
+    <PageIntro variant="minimal" title="Privacy Policy" />
 
-    <div class="article-prose mt-10">
+    <div class="article-prose mt-7">
       <p>
         This English version is provided for convenience. In case of discrepancies, the German
         version of the <a href="/privacy/">Datenschutzerklärung</a> applies.
@@ -32,13 +32,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
       <p>
         Faid Rihan<br />
-        Willhelm-Riehl-Straße 43<br />
-        80687 Munich<br />
         Germany
       </p>
 
       <p>
-        Phone: <a href="tel:+4917621570302">+49 176 2157 0302</a><br />
         Email: <a href="mailto:faid.r03@gmail.com">faid.r03@gmail.com</a>
       </p>
 
@@ -110,11 +107,11 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         visiting external links, the privacy policies of the respective providers apply.
       </p>
 
-      <h2>7. Contact by email or phone</h2>
+      <h2>7. Contact by email</h2>
 
       <p>
-        If you contact me by email or phone, the personal data contained in your request will be
-        processed for the purpose of handling your inquiry.
+        If you contact me by email, the personal data contained in your request will be processed
+        for the purpose of handling your inquiry.
       </p>
 
       <p>

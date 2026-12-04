@@ -1,23 +1,19 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import PageIntro from "../components/PageIntro.astro";
 ---
 
-<BaseLayout title="Impressum">
-  <section class="page-section max-w-3xl pt-8 md:pt-14">
-    <p class="section-label">Legal notice</p>
-    <h1 class="section-title">Impressum</h1>
+<BaseLayout title="Impressum" lang="de">
+  <section class="reading-width">
+    <PageIntro variant="minimal" title="Impressum" />
 
-    <p class="mt-4 text-base text-base-content/70">
-      English version:
-      <a href="/legal-notice/" class="text-primary hover:underline">Legal Notice</a>
+    <p class="meta mt-4" lang="en">
+      English version:{" "}
+      <a href="/legal-notice/">Legal Notice</a>
     </p>
 
-    <div class="article-prose mt-10">
-      <p>
-        Faid Rihan<br />
-        Willhelm-Riehl-Straße 43<br />
-        80687 München
-      </p>
+    <div class="article-prose mt-7">
+      <p>Faid Rihan</p>
 
       <h2>Kontakt</h2>
 
@@ -26,7 +22,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       </p>
 
       <p>
-        Quelle:
+        Quelle:{" "}
         <a href="https://www.e-recht24.de" target="_blank" rel="noreferrer">
           https://www.e-recht24.de
         </a>

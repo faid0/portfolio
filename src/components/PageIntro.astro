@@ -1,0 +1,61 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+  eyebrow?: string;
+  variant?: "banner" | "editorial" | "minimal";
+}
+
+const { title, description, eyebrow, variant = "banner" } = Astro.props;
+---
+
+{
+  variant === "banner" && (
+    <header class="ambient page-banner">
+      {eyebrow && <p class="eyebrow mb-3">{eyebrow}</p>}
+      <h1 class="page-heading">
+        <slot name="heading">{title}</slot>
+      </h1>
+      {description && <p class="intro mt-4">{description}</p>}
+      {Astro.slots.has("default") && (
+        <div class="mt-5 sm:mt-6">
+          <slot />
+        </div>
+      )}
+    </header>
+  )
+}
+
+{
+  variant === "editorial" && (
+    <header class="editorial-intro border-b border-base-300 pb-7 sm:pb-9">
+      {eyebrow && <p class="eyebrow mb-3">{eyebrow}</p>}
+      <h1 class="page-heading">
+        <slot name="heading">{title}</slot>
+      </h1>
+      {description && <p class="intro meta mt-4">{description}</p>}
+      {Astro.slots.has("default") && (
+        <div class="mt-6">
+          <slot />
+        </div>
+      )}
+    </header>
+  )
+}
+
+{
+  variant === "minimal" && (
+    <header class="border-b border-base-300 pb-5 sm:pb-6">
+      {eyebrow && <p class="eyebrow mb-2.5">{eyebrow}</p>}
+      <h1 class="page-heading text-[clamp(2.1rem,4.4vw,3.3rem)]">
+        <slot name="heading">{title}</slot>
+      </h1>
+      {description && <p class="intro meta mt-3">{description}</p>}
+      {Astro.slots.has("default") && (
+        <div class="mt-5">
+          <slot />
+        </div>
+      )}
+    </header>
+  )
+}

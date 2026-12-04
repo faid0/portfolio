@@ -1,54 +1,242 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import PageIntro from "../components/PageIntro.astro";
+import TechIcon, { type TechIconName } from "../components/TechIcon.astro";
 
-const skillGroups = [
+interface ToolItem {
+  label: string;
+  icon: TechIconName;
+}
+
+interface SkillGroup {
+  id: string;
+  title: string;
+  accent: "blue" | "violet" | "teal" | "amber";
+  context: string;
+  tools: ToolItem[];
+}
+
+const groups: SkillGroup[] = [
   {
+    id: "programming",
     title: "Programming",
-    skills: ["Python", "Java", "Rust", "C++", "TypeScript", "JavaScript"],
+    accent: "blue",
+    context:
+      "I use Python for research and coursework, Java and Rust for service work, and TypeScript for browser and web interfaces.",
+    tools: [
+      { label: "Python", icon: "python" },
+      { label: "Java", icon: "java" },
+      { label: "Rust", icon: "rust" },
+      { label: "C++", icon: "cpp" },
+      { label: "TypeScript", icon: "typescript" },
+      { label: "JavaScript", icon: "javascript" },
+    ],
   },
   {
-    title: "Backend & APIs",
-    skills: ["REST", "GraphQL", "gRPC", "Microservices", "Keycloak"],
+    id: "machine-learning",
+    title: "Machine learning",
+    accent: "violet",
+    context:
+      "My university and independent work spans graph reasoning, trajectory ranking, and local model inference.",
+    tools: [
+      { label: "PyTorch", icon: "pytorch" },
+      { label: "PyTorch Geometric", icon: "pyg" },
+      { label: "scikit-learn", icon: "sklearn" },
+      { label: "Transformers", icon: "transformers" },
+      { label: "GNNs", icon: "gnns" },
+      { label: "GANs", icon: "gans" },
+      { label: "VAEs", icon: "vaes" },
+      { label: "ONNX", icon: "onnx" },
+    ],
   },
   {
-    title: "Databases",
-    skills: ["PostgreSQL", "MongoDB", "MariaDB", "Redis", "SQL", "SeaORM"],
+    id: "software-engineering",
+    title: "Software engineering",
+    accent: "teal",
+    context:
+      "I work across APIs, data stores, and interfaces. On projects such as Mewnich, that includes browser-level integration testing.",
+    tools: [
+      { label: "REST", icon: "rest" },
+      { label: "GraphQL", icon: "graphql" },
+      { label: "gRPC", icon: "grpc" },
+      { label: "Microservices", icon: "microservices" },
+      { label: "PostgreSQL", icon: "postgresql" },
+      { label: "MongoDB", icon: "mongodb" },
+      { label: "Redis", icon: "redis" },
+      { label: "Vue", icon: "vue" },
+      { label: "Astro", icon: "astro" },
+      { label: "WXT", icon: "wxt" },
+      { label: "Playwright", icon: "playwright" },
+    ],
   },
   {
-    title: "Frontend",
-    skills: ["Vue", "HTML", "CSS", "Tailwind CSS", "daisyUI"],
+    id: "infrastructure",
+    title: "Infrastructure",
+    accent: "amber",
+    context:
+      "I work with containerized services and use my homelab to run this portfolio and experiment with deployment, storage, and networking.",
+    tools: [
+      { label: "Linux", icon: "linux" },
+      { label: "Git", icon: "git" },
+      { label: "Docker", icon: "docker" },
+      { label: "Kubernetes", icon: "kubernetes" },
+      { label: "AWS", icon: "aws" },
+      { label: "Proxmox", icon: "proxmox" },
+      { label: "Caddy", icon: "caddy" },
+      { label: "ZFS", icon: "zfs" },
+      { label: "GitHub Actions", icon: "github-actions" },
+    ],
+  },
+];
+
+const examples = [
+  {
+    title: "EventNet",
+    href: "/projects/eventnet/",
+    detail: "Recurrent updates and learned routing for graph reachability.",
+    stack: "Python · PyTorch · GNNs",
   },
   {
-    title: "Cloud & DevOps",
-    skills: ["Docker", "Git", "Kubernetes", "AWS", "Caddy", "Proxmox"],
+    title: "Mewnich",
+    href: "/projects/mewnich/",
+    detail: "A TypeScript browser extension with on-device ONNX inference and integration tests.",
+    stack: "TypeScript · WXT · ONNX · Playwright",
   },
   {
-    title: "Machine Learning",
-    skills: ["Supervised Learning", "Deep Learning", "GNNs", "GANs", "VAEs"],
+    title: "Homelab",
+    href: "/projects/homelab/",
+    detail: "Hosting services with Proxmox, Docker, ZFS storage, and a Caddy reverse proxy.",
+    stack: "Proxmox · Docker · Caddy · ZFS",
   },
 ];
 ---
 
-<BaseLayout title="Skills">
-  <section class="page-section pt-10">
-    <p class="section-label">Technical profile</p>
-    <h1 class="section-title">Skills</h1>
-  </section>
+<BaseLayout
+  title="Skills"
+  description="Programming languages, machine learning tools, software engineering stack, and infrastructure used by Faid Rihan."
+>
+  <PageIntro
+    variant="editorial"
+    eyebrow="Stack & methods"
+    title="Skills"
+    description="Languages, frameworks, and tools I use across university research, software engineering work, and personal projects."
+  >
+    <nav aria-label="Skill categories" class="section-index">
+      {groups.map(({ id, title }) => <a href={`#${id}`}>{title}</a>)}
+      <a href="#skills-in-practice">In practice</a>
+    </nav>
+  </PageIntro>
 
-  <section class="grid gap-5 md:grid-cols-2">
+  <div class="mt-10 grid gap-6 sm:mt-12 lg:grid-cols-2 lg:gap-7">
     {
-      skillGroups.map((group) => (
-        <div class="surface-card">
-          <div class="surface-card-body">
-            <h2 class="card-title">{group.title}</h2>
-            <div class="flex flex-wrap gap-2">
-              {group.skills.map((skill) => (
-                <span class="soft-tag">{skill}</span>
-              ))}
-            </div>
-          </div>
-        </div>
+      groups.map(({ id, title, accent, context, tools }, index) => (
+        <section
+          id={id}
+          class:list={["skill-group surface flex flex-col p-5 sm:p-7", `skill-${accent}`]}
+          data-reveal
+          style={`--reveal-delay: ${index * 60}ms`}
+        >
+          <h2 class="entry-heading flex items-center gap-3 text-[1.3rem] sm:text-[1.35rem]">
+            <span class="skill-bar h-5 w-1 rounded-full" aria-hidden="true" />
+            {title}
+          </h2>
+          <p class="meta mt-2.5 max-w-[56ch] text-[0.96rem]">{context}</p>
+
+          <ul
+            class="mt-6 grid grid-cols-1 gap-x-4 gap-y-3.5 border-t border-base-300 pt-5 min-[360px]:grid-cols-2 sm:grid-cols-3"
+            role="list"
+          >
+            {tools.map(({ label, icon }) => (
+              <li class="skill-entry flex items-center gap-2.5 text-[0.94rem] font-medium">
+                <span class="skill-icon grid size-7.5 shrink-0 place-items-center rounded-lg">
+                  <TechIcon name={icon} class="size-4.25" />
+                </span>
+                <span class="leading-snug">{label}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
       ))
     }
+  </div>
+
+  <section class="mt-14 sm:mt-17" aria-labelledby="skills-in-practice">
+    <div class="flex flex-wrap items-end justify-between gap-4" data-reveal>
+      <div>
+        <p class="eyebrow">Applied</p>
+        <h2 class="section-heading mt-1.5" id="skills-in-practice">In practice</h2>
+      </div>
+      <a href="/projects/" class="inline-flex items-center gap-1.5 font-medium">
+        All projects
+        <span class="link-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <ul class="mt-6 grid gap-5 md:grid-cols-3" role="list">
+      {
+        examples.map(({ title, href, detail, stack }, index) => (
+          <li data-reveal style={`--reveal-delay: ${index * 60}ms`}>
+            <a
+              class="surface-interactive group flex h-full flex-col p-6 text-base-content no-underline"
+              href={href}
+            >
+              <h3 class="entry-heading flex items-center justify-between gap-3 group-hover:text-primary group-hover:underline">
+                {title}
+                <span class="link-arrow text-primary" aria-hidden="true">
+                  →
+                </span>
+              </h3>
+              <p class="meta mt-2.5 text-[0.95rem]">{detail}</p>
+              <p class="meta mt-auto border-t border-base-300/75 pt-4 text-xs font-medium">
+                {stack}
+              </p>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
   </section>
 </BaseLayout>
+
+<style>
+  .skill-blue {
+    --group-accent: var(--accent-blue);
+    --group-soft: var(--accent-blue-soft);
+  }
+
+  .skill-violet {
+    --group-accent: var(--accent-violet);
+    --group-soft: var(--accent-violet-soft);
+  }
+
+  .skill-teal {
+    --group-accent: var(--accent-teal);
+    --group-soft: var(--accent-teal-soft);
+  }
+
+  .skill-amber {
+    --group-accent: var(--accent-amber);
+    --group-soft: var(--accent-amber-soft);
+  }
+
+  .skill-bar {
+    background: var(--group-accent);
+  }
+
+  .skill-icon {
+    background: var(--group-soft);
+    color: var(--group-accent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .skill-icon {
+      transition: transform var(--motion-fast) var(--motion-ease);
+    }
+
+    @media (hover: hover) {
+      .skill-entry:hover .skill-icon {
+        transform: scale(1.08);
+      }
+    }
+  }
+</style>

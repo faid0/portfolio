@@ -1,40 +1,33 @@
 <button
   id="theme-toggle"
-  class="btn btn-ghost btn-circle"
+  class="theme-toggle invisible grid size-11 cursor-pointer place-items-center rounded-full hover:bg-(--tint) hover:text-primary"
   type="button"
-  aria-label="Toggle theme"
-  title="Toggle theme"
+  aria-label="Switch to dark theme"
+  title="Switch to dark theme"
 >
   <svg
     id="theme-icon-sun"
-    xmlns="http://www.w3.org/2000/svg"
-    class="hidden h-5 w-5"
+    class="theme-icon size-5"
+    aria-hidden="true"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    stroke-width="2"
+    stroke-width="1.7"
     stroke-linecap="round"
-    stroke-linejoin="round"
   >
     <circle cx="12" cy="12" r="4"></circle>
-    <path d="M12 2v2"></path>
-    <path d="M12 20v2"></path>
-    <path d="m4.93 4.93 1.41 1.41"></path>
-    <path d="m17.66 17.66 1.41 1.41"></path>
-    <path d="M2 12h2"></path>
-    <path d="M20 12h2"></path>
-    <path d="m6.34 17.66-1.41 1.41"></path>
-    <path d="m19.07 4.93-1.41 1.41"></path>
+    <path
+      d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"
+    ></path>
   </svg>
-
   <svg
     id="theme-icon-moon"
-    xmlns="http://www.w3.org/2000/svg"
-    class="hidden h-5 w-5"
+    class="theme-icon size-5"
+    aria-hidden="true"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    stroke-width="2"
+    stroke-width="1.7"
     stroke-linecap="round"
     stroke-linejoin="round"
   >
@@ -42,40 +35,77 @@
   </svg>
 </button>
 
+<style>
+  .theme-icon {
+    grid-area: 1 / 1;
+    opacity: 0;
+    transform: rotate(-28deg) scale(0.8);
+  }
+
+  .theme-toggle[data-dark] #theme-icon-sun,
+  .theme-toggle:not([data-dark]) #theme-icon-moon {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .theme-toggle {
+      transition:
+        background-color var(--motion-fast) ease,
+        color var(--motion-fast) ease,
+        transform var(--motion-fast) var(--motion-ease);
+    }
+
+    .theme-toggle:active {
+      transform: scale(0.94);
+    }
+
+    .theme-icon {
+      transition:
+        opacity var(--motion-fast) ease,
+        transform var(--motion-medium) var(--motion-ease);
+    }
+  }
+</style>
+
 <script>
   const button = document.querySelector<HTMLButtonElement>("#theme-toggle");
-  const sun = document.querySelector<SVGElement>("#theme-icon-sun");
-  const moon = document.querySelector<SVGElement>("#theme-icon-moon");
+  const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+  const root = document.documentElement;
+  let switchTimer: number | undefined;
 
-  const LIGHT_THEME = "corporate";
-  const DARK_THEME = "dark";
-
-  function getSystemTheme() {
-    return window.matchMedia("(prefers-color-scheme: dark)").matches ? DARK_THEME : LIGHT_THEME;
+  function isDark() {
+    return root.dataset.theme ? root.dataset.theme === "dark" : systemTheme.matches;
   }
 
-  function getActiveTheme() {
-    return localStorage.getItem("theme") || getSystemTheme();
-  }
+  function updateToggle() {
+    const dark = isDark();
 
-  function updateIcon(theme: string) {
-    sun?.classList.toggle("hidden", theme !== LIGHT_THEME);
-    moon?.classList.toggle("hidden", theme !== DARK_THEME);
-  }
-
-  function applyTheme(theme: string, save = false) {
-    document.documentElement.setAttribute("data-theme", theme);
-    updateIcon(theme);
-
-    if (save) {
-      localStorage.setItem("theme", theme);
+    if (button) {
+      const label = dark ? "Switch to light theme" : "Switch to dark theme";
+      button.toggleAttribute("data-dark", dark);
+      button.setAttribute("aria-label", label);
+      button.title = label;
     }
   }
 
-  applyTheme(getActiveTheme());
+  updateToggle();
+  button?.classList.remove("invisible");
+  systemTheme.addEventListener("change", updateToggle);
 
   button?.addEventListener("click", () => {
-    const nextTheme = getActiveTheme() === DARK_THEME ? LIGHT_THEME : DARK_THEME;
-    applyTheme(nextTheme, true);
+    const theme = isDark() ? "corporate" : "dark";
+    root.setAttribute("data-theme-switching", "");
+    window.clearTimeout(switchTimer);
+    root.dataset.theme = theme;
+    updateToggle();
+    switchTimer = window.setTimeout(() => {
+      root.removeAttribute("data-theme-switching");
+    }, 340);
+    try {
+      localStorage.setItem("theme", theme);
+    } catch {
+      // The toggle still works for the current page when storage is unavailable.
+    }
   });
 </script>

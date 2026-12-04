@@ -1,46 +1,25 @@
 ---
 title: "Personal Homelab Infrastructure"
-description: "A Proxmox-based self-hosting environment with isolated containers, a Docker VM, reverse proxying, firewall rules, and tiered storage."
+description: "The Proxmox setup I use to run this site and other services, with a separate reverse proxy, Docker host, and mirrored storage."
 category: "Infrastructure"
-status: "Featured"
+status: "Selected"
+context: "Self-hosted infrastructure"
 date: "2026"
-tags: ["Proxmox", "Debian", "Caddy", "Docker", "ZFS", "Firewall", "Self-hosting"]
-featured: true
-order: 2
+diagram: "homelab"
+tags: ["Proxmox", "Debian", "Caddy", "Docker", "ZFS", "Firewalls"]
+order: 7
 ---
 
-## Overview
+I use this homelab to self-host projects, store data and documentation, and try out infrastructure changes. It runs on Proxmox with four dedicated containers and a virtual machine for Docker workloads. I keep public routing separate from the application host so I can work on each independently.
 
-My homelab runs on Proxmox and is used for self-hosting, experimentation, storage, documentation, and project deployment.
+## How a request reaches an application
 
-The setup is split into dedicated containers and one Docker VM instead of running all services on a single host.
+1. A visitor sends an HTTPS request to a configured public domain.
+2. Caddy receives it in a dedicated reverse-proxy container and forwards it to the relevant service.
+3. For containerized applications such as this portfolio, the request reaches the Docker VM.
 
-## System layout
-
-The environment consists of four containers and one virtual machine.
-
-The containers are used for dedicated services, while the VM runs Docker-based application workloads. The reverse proxy is separated from the application host, so public routing and application hosting are not coupled together.
+All systems use the Proxmox firewall. I allow only the connections services need. The reverse proxy handles public access, while internal services are reachable only where firewall rules explicitly allow it.
 
 ## Storage
 
-The server uses four drives:
-
-- **2 SSDs** for the main system, applications, and fast-access data
-- **2 HDDs in a ZFS mirror** for long-term persistent data
-
-This separates fast application workloads from larger long-term storage.
-
-## Network and firewalling
-
-All systems use the Proxmox firewall.
-
-Communication between systems is restricted to the connections that are actually needed. Public access goes through the reverse proxy, while internal services remain isolated behind firewall rules.
-
-## What this project covers
-
-- Proxmox administration
-- CT and VM separation
-- Reverse proxying with Caddy
-- Docker-based application hosting
-- ZFS mirror storage planning
-- Firewall-based service isolation
+I use two SSDs for the main system, applications, and data that needs fast access. Two larger HDDs form a ZFS mirror for persistent data. Keeping these workloads on separate storage lets me reserve SSD space for the services that benefit from it.

@@ -1,0 +1,130 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  cover: NonNullable<CollectionEntry<"projects">["data"]["cover"]>;
+  decorative?: boolean;
+  priority?: boolean;
+  wide?: boolean;
+}
+
+const { cover, decorative = false, priority = false, wide = false } = Astro.props;
+---
+
+<div class:list={["project-cover", cover.variant, wide ? "aspect-[640/336]" : "aspect-[8/5]"]}>
+  {
+    cover.variant === "browser" ? (
+      <div class="browser-window">
+        <div class="browser-bar" aria-hidden="true">
+          <>
+            <i />
+            <i />
+            <i />
+            <span>Mewnich demo</span>
+          </>
+        </div>
+        <img
+          src={cover.src}
+          width={cover.width}
+          height={cover.height}
+          alt={decorative ? "" : cover.alt}
+          loading={priority ? "eager" : "lazy"}
+          decoding="async"
+        />
+      </div>
+    ) : (
+      <img
+        src={cover.src}
+        width={cover.width}
+        height={cover.height}
+        alt={decorative ? "" : cover.alt}
+        loading={priority ? "eager" : "lazy"}
+        decoding="async"
+      />
+    )
+  }
+  {
+    cover.popup && (
+      <img
+        class="browser-popup"
+        src={cover.popup.src}
+        width={cover.popup.width}
+        height={cover.popup.height}
+        alt={
+          decorative ? "" : "Mewnich extension popup showing the detector summary and preferences."
+        }
+        loading={priority ? "eager" : "lazy"}
+        decoding="async"
+      />
+    )
+  }
+</div>
+
+<style>
+  .project-cover {
+    position: relative;
+    overflow: hidden;
+  }
+  .screenshot {
+    display: grid;
+    place-items: center;
+    background: #262626;
+  }
+  .screenshot img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+  }
+  .browser {
+    background: light-dark(#dceae4, #233b36);
+  }
+  .browser-window {
+    position: absolute;
+    inset: 10% 12% 9% 7%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #2d41345c;
+    border-radius: 0.55rem;
+    background: #f7f6f0;
+    box-shadow: 0 7px 22px #14281e24;
+  }
+  .browser-window img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+    object-position: 50% 20%;
+  }
+  .browser-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.55rem;
+    background: #e6ede7;
+    color: #23352e;
+    font-size: 0.7rem;
+  }
+  .browser-bar i {
+    width: 0.3rem;
+    height: 0.3rem;
+    border-radius: 50%;
+    background: #65796c;
+  }
+  .browser-bar span {
+    margin-inline: auto;
+  }
+  .browser-popup {
+    position: absolute;
+    width: 30%;
+    max-height: 78%;
+    height: auto;
+    right: 7%;
+    bottom: 11%;
+    object-fit: contain;
+    object-position: right bottom;
+    border-radius: 0.48rem;
+    box-shadow: 0 9px 23px #12241d36;
+  }
+</style>

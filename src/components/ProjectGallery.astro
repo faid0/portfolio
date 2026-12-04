@@ -1,0 +1,71 @@
+---
+import type { CollectionEntry } from "astro:content";
+import ProjectCover from "./ProjectCover.astro";
+
+interface Props {
+  projects: CollectionEntry<"projects">[];
+  columns?: 2 | 3;
+}
+
+const { projects, columns = 2 } = Astro.props;
+const gridCols = columns === 3 ? "sm:grid-cols-2 lg:grid-cols-3" : "md:grid-cols-2";
+---
+
+<ul class:list={["grid gap-5 xl:gap-6", gridCols]} role="list">
+  {
+    projects.map(({ id, data }, index) => (
+      <li class="min-w-0" data-reveal style={`--reveal-delay: ${(index % 3) * 55}ms`}>
+        <a
+          href={`/projects/${id}/`}
+          class="project-card surface-interactive group flex h-full flex-col overflow-hidden text-base-content no-underline"
+        >
+          {data.cover && (
+            <div class="card-media">
+              <ProjectCover cover={data.cover} decorative wide />
+            </div>
+          )}
+          <div class="flex flex-1 flex-col items-start p-5 sm:p-6">
+            <div class="flex w-full items-start justify-between gap-3">
+              <p class="meta text-sm">
+                {data.context ?? data.category} · {data.date}
+              </p>
+              <span class="link-arrow shrink-0 font-semibold text-primary" aria-hidden="true">
+                →
+              </span>
+            </div>
+            <h3 class="entry-heading mt-2 w-full group-hover:text-primary group-hover:underline">
+              {data.shortTitle ?? data.title}
+            </h3>
+            <p class="mt-2 max-w-[60ch] text-[0.97rem] leading-relaxed text-(--secondary-ink)">
+              {data.description}
+            </p>
+            {data.recognition && (
+              <p class="mt-3 text-sm font-semibold text-primary">{data.recognition}</p>
+            )}
+          </div>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .card-media {
+    overflow: hidden;
+    border-bottom: 1px solid var(--color-base-300);
+    aspect-ratio: 640/336;
+    background: var(--diagram-surface);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .card-media > :global(*) {
+      transition: transform var(--motion-slow) var(--motion-ease);
+    }
+
+    @media (hover: hover) {
+      .project-card:hover .card-media > :global(*) {
+        transform: scale(1.03);
+      }
+    }
+  }
+</style>

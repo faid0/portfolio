@@ -1,144 +1,298 @@
 ---
+import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
-type TimelineItem = {
-  title: string;
-  place: string;
-  period: string;
-  points: string[];
-};
-
-type TimelineSection = {
-  title: string;
-  items: TimelineItem[];
-};
-
-const sections: TimelineSection[] = [
+const professional = [
   {
-    title: "Professional experience",
-    items: [
-      {
-        title: "Working Student, Software Developer",
-        place: "H&D GmbH",
-        period: "09/2024 - 04/2026",
-        points: [
-          "Developed backend features and microservices using Java and Rust.",
-          "Built and integrated REST, GraphQL, and gRPC APIs.",
-          "Worked with PostgreSQL, MongoDB, TypeScript, Vue, Keycloak, Docker, and Kubernetes.",
-        ],
-      },
-      {
-        title: "Technical Associate",
-        place: "Goldn Kiosk",
-        period: "06/2021 - 09/2024",
-        points: [
-          "Built the company's first website.",
-          "Implemented custom accounting software for business operations.",
-          "Supported POS systems, billing, inventory, and technical troubleshooting.",
-        ],
-      },
-      {
-        title: "Banking Intern",
-        place: "Commerzbank",
-        period: "10/2019 - 03/2020",
-        points: [
-          "Supported customers with consultations, transactions, and banking services.",
-          "Built communication and client-facing experience in a professional environment.",
-        ],
-      },
-    ],
+    title: "Software Developer",
+    place: "H&D GmbH",
+    type: "Working student",
+    period: "September 2024 – present",
+    current: true,
+    summary:
+      "I work on full-stack features, from Java and Rust microservices and REST, GraphQL, and gRPC APIs to interfaces built with TypeScript and Vue.",
+    note: "Brief administrative interruption in 2026.",
   },
   {
-    title: "Education",
-    items: [
-      {
-        title: "M.Sc. Informatics",
-        place: "Technical University of Munich",
-        period: "04/2026 - expected 03/2028",
-        points: ["Current master's program in Informatics."],
-      },
-      {
-        title: "B.Sc. Informatics",
-        place: "Technical University of Munich",
-        period: "10/2022 - 03/2026",
-        points: ["Application focus: Medicine.", "Final grade: 2.1."],
-      },
-    ],
+    title: "Technical Associate",
+    place: "Goldn Kiosk",
+    type: undefined,
+    period: "June 2021 – September 2024",
+    current: false,
+    summary:
+      "I built the company’s first website and wrote accounting software for its day-to-day operations. I also supported point-of-sale systems, billing, and inventory.",
   },
   {
-    title: "Academic work",
-    items: [
-      {
-        title: "Bachelor Thesis",
-        place: "Criticality-Aware Motion Planning",
-        period: "2026",
-        points: [
-          "Developed a Transformer-based trajectory scoring model for autonomous-vehicle motion planning.",
-          "Integrated scenario-level criticality context from a heterogeneous GNN.",
-          "Evaluated the model on 845 CommonRoad scenarios.",
-        ],
-      },
-      {
-        title: "Practical Course",
-        place: "Motion Planning for Autonomous Vehicles",
-        period: "2026",
-        points: [
-          "Led a team of three students.",
-          "Implemented a logic-based path-planning approach in Python.",
-        ],
-      },
-      {
-        title: "Seminar",
-        place: "High Dimensional Methods in Scientific Computing",
-        period: "2026",
-        points: [
-          "Worked on a seminar paper about GANs and VAEs as surrogate models for complex PDEs.",
-        ],
-      },
-    ],
+    title: "Banking Intern",
+    place: "Commerzbank",
+    type: undefined,
+    period: "October 2019 – March 2020",
+    current: false,
+    summary: "I helped customers with consultations, transactions, and banking services.",
   },
 ];
+
+const education = [
+  {
+    title: "M.Sc. Informatics",
+    place: "Technical University of Munich",
+    period: "April 2026 – present",
+    current: true,
+    summary:
+      "My project work has included two courses in motion planning and an ongoing team project on wearable surgical guidance.",
+  },
+  {
+    title: "B.Sc. Informatics",
+    place: "Technical University of Munich",
+    period: "October 2022 – March 2026",
+    current: false,
+    summary:
+      "I chose medicine as my application area and wrote my thesis on learning to rank trajectories for autonomous vehicles.",
+  },
+];
+
+const academicWork = (
+  await getCollection("projects", ({ data }) => data.category === "Academic")
+).sort((a, b) => a.data.order - b.data.order);
+
+const currentIds = new Set([
+  "solvability-prediction",
+  "real-time-criticality-aware-motion-planning",
+  "surgical-guidance-helmet",
+]);
+const academicGroups = [
+  { title: "Master’s projects", projects: academicWork.filter(({ id }) => currentIds.has(id)) },
+  {
+    title: "Thesis and other coursework",
+    projects: academicWork.filter(({ id }) => !currentIds.has(id)),
+  },
+].filter(({ projects }) => projects.length > 0);
 ---
 
-<BaseLayout title="Experience">
-  <section class="page-section pt-10">
-    <p class="section-label">Background</p>
-    <h1 class="section-title">Experience & Education</h1>
-    <p class="muted mt-4 max-w-3xl text-lg leading-8">
-      Professional software development, university studies at TUM, and academic projects in
-      autonomous systems, machine learning, and scientific computing.
-    </p>
-  </section>
+<BaseLayout
+  title="Experience & Education"
+  description="Professional software development experience and Informatics studies at the Technical University of Munich."
+>
+  <!-- Timeline-oriented introduction -->
+  <header
+    class="grid gap-6 border-b border-base-300 pb-8 sm:pb-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:items-end lg:gap-10"
+  >
+    <div>
+      <p class="eyebrow">Background &amp; timeline</p>
+      <h1 class="page-heading mt-3">Experience &amp; education</h1>
+      <p class="intro meta mt-4">
+        My work in software development alongside my Informatics studies at the Technical University
+        of Munich.
+      </p>
+      <nav aria-label="Experience sections" class="section-index mt-6">
+        <a href="#professional-experience">Professional experience</a>
+        <a href="#education">Education</a>
+        <a href="#academic-work">
+          Academic work
+          <span class="link-arrow link-arrow-down" aria-hidden="true">↓</span>
+        </a>
+      </nav>
+    </div>
 
-  <section class="space-y-14">
-    {
-      sections.map((section) => (
-        <div>
-          <h2 class="mb-5 text-2xl font-semibold tracking-tight">{section.title}</h2>
+    <aside class="surface p-5">
+      <p class="meta text-xs font-semibold tracking-wider uppercase">Currently</p>
+      <ul class="mt-3 space-y-2.5 text-sm" role="list">
+        <li class="flex items-start gap-2.5">
+          <span class="mt-1.5 size-2 shrink-0 rounded-full bg-primary" aria-hidden="true"></span>
+          <span>
+            <strong class="font-semibold text-base-content">M.Sc. Informatics</strong>
+            <span class="meta block text-xs">Technical University of Munich · since April 2026</span
+            >
+          </span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <span class="mt-1.5 size-2 shrink-0 rounded-full bg-(--accent-teal)" aria-hidden="true"
+          ></span>
+          <span>
+            <strong class="font-semibold text-base-content">Software Developer</strong>
+            <span class="meta block text-xs">H&amp;D GmbH · Working student · since Sept 2024</span>
+          </span>
+        </li>
+      </ul>
+    </aside>
+  </header>
 
-          <div class="space-y-4">
-            {section.items.map((item) => (
-              <article class="surface-card">
-                <div class="surface-card-body">
-                  <div class="flex flex-col justify-between gap-2 md:flex-row md:items-start">
-                    <div>
-                      <h3 class="text-xl font-semibold">{item.title}</h3>
-                      <p class="mt-1 text-base text-base-content/70">{item.place}</p>
-                    </div>
-                    <p class="text-sm text-base-content/60 md:text-right">{item.period}</p>
-                  </div>
+  <!-- Asymmetric natural-height timelines (no stretched panels) -->
+  <div
+    class="mt-10 grid items-start gap-8 sm:mt-12 lg:grid-cols-[minmax(0,1.18fr)_minmax(0,0.82fr)] lg:gap-10"
+  >
+    <section id="professional-experience" class="scroll-mt-6" data-reveal>
+      <h2 class="section-heading mb-6 text-[clamp(1.7rem,2.8vw,2.35rem)]">
+        Professional experience
+      </h2>
 
-                  <ul class="mt-5 list-disc space-y-2 pl-5 text-base leading-7 text-base-content/75">
-                    {item.points.map((point) => (
-                      <li>{point}</li>
-                    ))}
-                  </ul>
+      <ol
+        class="timeline-list space-y-5 border-l-2 border-base-300 pl-5 sm:space-y-6 sm:pl-7"
+        role="list"
+      >
+        {
+          professional.map((item) => (
+            <li class="relative">
+              <span
+                class:list={["exp-dot", item.current && "exp-dot-current"]}
+                aria-hidden="true"
+              />
+              <div class="surface p-5 sm:p-6">
+                <p class="meta text-sm font-medium">{item.period}</p>
+                <h3 class="entry-heading mt-1.5">{item.title}</h3>
+                <p class="mt-1 text-[0.96rem] font-medium text-primary">
+                  {item.place}
+                  {item.type && <span class="meta font-normal"> · {item.type}</span>}
+                </p>
+                <p class="mt-3 max-w-[64ch] text-[0.97rem] leading-relaxed text-base-content/90">
+                  {item.summary}
+                </p>
+                {item.note && (
+                  <p class="meta mt-2.5 border-t border-base-300/70 pt-2.5 text-sm">{item.note}</p>
+                )}
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <div class="space-y-7">
+      <section id="education" class="scroll-mt-6" data-reveal style="--reveal-delay: 80ms">
+        <h2 class="section-heading mb-6 text-[clamp(1.7rem,2.8vw,2.35rem)]">Education</h2>
+
+        <ol
+          class="timeline-list space-y-5 border-l-2 border-base-300 pl-5 sm:space-y-6 sm:pl-7"
+          role="list"
+        >
+          {
+            education.map((item) => (
+              <li class="relative">
+                <span
+                  class:list={["exp-dot", item.current && "exp-dot-current"]}
+                  aria-hidden="true"
+                />
+                <div class="surface p-5 sm:p-6">
+                  <p class="meta text-sm font-medium">{item.period}</p>
+                  <h3 class="entry-heading mt-1.5">{item.title}</h3>
+                  <p class="mt-1 text-[0.96rem] font-medium text-primary">{item.place}</p>
+                  <p class="mt-3 text-[0.97rem] leading-relaxed text-base-content/90">
+                    {item.summary}
+                  </p>
                 </div>
-              </article>
-            ))}
-          </div>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <aside class="surface p-5 sm:p-6" data-reveal style="--reveal-delay: 140ms">
+        <p class="eyebrow">Related</p>
+        <p class="meta mt-2 text-[0.95rem]">
+          Explore the languages, machine learning tools, and infrastructure used across these roles
+          and courses.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
+          <a href="/skills/" class="inline-flex items-center gap-1.5">
+            Skills &amp; stack
+            <span class="link-arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="/projects/" class="inline-flex items-center gap-1.5">
+            All projects
+            <span class="link-arrow" aria-hidden="true">→</span>
+          </a>
         </div>
-      ))
-    }
+      </aside>
+    </div>
+  </div>
+
+  <!-- Academic work -->
+  <section class="mt-14 sm:mt-17" aria-labelledby="academic-work">
+    <div class="flex flex-wrap items-end justify-between gap-x-5 gap-y-2" data-reveal>
+      <div>
+        <p class="eyebrow">University projects</p>
+        <h2 class="section-heading mt-1.5 scroll-mt-6" id="academic-work">Academic work</h2>
+      </div>
+      <a class="inline-flex items-center gap-1.5 font-medium" href="/projects/#research">
+        Research projects
+        <span class="link-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+    <div class="mt-6 grid items-start gap-6 lg:grid-cols-2 lg:gap-7">
+      {
+        academicGroups.map(({ title, projects }, groupIndex) => (
+          <section
+            class="surface overflow-hidden"
+            data-reveal
+            style={`--reveal-delay: ${groupIndex * 70}ms`}
+          >
+            <h3 class="entry-heading border-b border-base-300 bg-(--tint)/55 px-5 py-4 sm:px-7">
+              {title}
+            </h3>
+            <ul class="divide-y divide-base-300" role="list">
+              {projects.map(({ id, data }) => (
+                <li>
+                  <a
+                    class="academic-entry group flex items-start justify-between gap-4 px-5 py-4 text-base-content no-underline sm:px-7 sm:py-5"
+                    href={`/projects/${id}/`}
+                  >
+                    <div class="min-w-0">
+                      <p class="meta text-sm">
+                        {data.context ?? data.category} · {data.date}
+                      </p>
+                      <p class="mt-1 font-semibold group-hover:text-primary group-hover:underline">
+                        {data.shortTitle ?? data.title}
+                      </p>
+                    </div>
+                    <span class="link-arrow mt-1 shrink-0 text-primary" aria-hidden="true">
+                      →
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
   </section>
 </BaseLayout>
+
+<style>
+  .exp-dot {
+    position: absolute;
+    top: 1.55rem;
+    left: calc(-1.25rem - 0.375rem - 1px);
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 999px;
+    background: var(--color-base-200);
+    border: 2px solid var(--secondary-ink);
+  }
+
+  @media (min-width: 640px) {
+    .exp-dot {
+      left: calc(-1.75rem - 0.375rem - 1px);
+    }
+  }
+
+  .exp-dot-current {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 4px var(--tint);
+  }
+
+  .academic-entry:is(:hover, :focus-visible) {
+    background: color-mix(in srgb, var(--tint) 48%, var(--color-base-200));
+  }
+
+  .academic-entry:focus-visible {
+    outline-offset: -3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .academic-entry {
+      transition: background-color var(--motion-fast) ease;
+    }
+  }
+</style>

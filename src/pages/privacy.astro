@@ -1,18 +1,20 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import PageIntro from "../components/PageIntro.astro";
 ---
 
-<BaseLayout title="Datenschutzerklärung">
-  <section class="page-section max-w-3xl pt-8 md:pt-14">
-    <p class="section-label">Privacy policy</p>
-    <h1 class="section-title">Datenschutzerklärung</h1>
+<BaseLayout title="Datenschutzerklärung" lang="de">
+  <section class="reading-width">
+    <PageIntro variant="minimal" title="Datenschutzerklärung">
+      <Fragment slot="heading">Datenschutz<wbr />erklärung</Fragment>
+    </PageIntro>
 
-    <p class="mt-4 text-base text-base-content/70">
-      English version:
-      <a href="/privacy-en/" class="text-primary hover:underline">Privacy Policy</a>
+    <p class="meta mt-4" lang="en">
+      English version:{" "}
+      <a href="/privacy-en/">Privacy Policy</a>
     </p>
 
-    <div class="article-prose mt-10">
+    <div class="article-prose mt-7">
       <h2>1. Datenschutz auf einen Blick</h2>
 
       <h3>Allgemeine Hinweise</h3>
@@ -55,13 +57,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
       <p>
         Faid Rihan<br />
-        Willhelm-Riehl-Straße 43<br />
-        80687 München<br />
         Deutschland
       </p>
 
       <p>
-        Telefon: <a href="tel:+4917621570302">+49 176 2157 0302</a><br />
         E-Mail: <a href="mailto:faid.r03@gmail.com">faid.r03@gmail.com</a>
       </p>
 
@@ -144,12 +143,11 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         der jeweiligen Anbieter.
       </p>
 
-      <h2>7. Kontaktaufnahme per E-Mail oder Telefon</h2>
+      <h2>7. Kontaktaufnahme per E-Mail</h2>
 
       <p>
-        Wenn Sie mich per E-Mail oder Telefon kontaktieren, wird Ihre Anfrage inklusive der daraus
-        hervorgehenden personenbezogenen Daten zum Zwecke der Bearbeitung Ihres Anliegens
-        verarbeitet.
+        Wenn Sie mich per E-Mail kontaktieren, wird Ihre Anfrage inklusive der daraus hervorgehenden
+        personenbezogenen Daten zum Zwecke der Bearbeitung Ihres Anliegens verarbeitet.
       </p>
 
       <p>
@@ -263,7 +261,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       </p>
 
       <p>
-        Quelle:
+        Quelle:{" "}
         <a href="https://www.e-recht24.de" target="_blank" rel="noreferrer">
           https://www.e-recht24.de
         </a>

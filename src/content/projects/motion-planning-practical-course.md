@@ -1,20 +1,12 @@
 ---
 title: "Motion Planning for Autonomous Vehicles"
-description: "Practical course project building a path-planning algorithm for autonomous vehicles in simulated environments."
+description: "A team practical course on logic-based path planning for autonomous vehicles in simulation."
 category: "Academic"
 status: "Selected"
+context: "Practical course · Team project"
 date: "2026"
-tags: ["Python", "Motion Planning", "Autonomous Vehicles", "Team Project"]
-featured: false
-order: 8
+tags: ["Python", "Path planning", "Simulation"]
+order: 9
 ---
 
-## Overview
-
-A practical course project focused on path planning for autonomous vehicles.
-
-## My work
-
-- Led a team of three students
-- Implemented a logic-based planning approach in Python
-- Tested navigation behavior in simulated environments
+I led a team of three students in a practical course on autonomous-vehicle navigation. I implemented a logic-based path-planning approach in Python, and we tested how the vehicle navigated in simulated environments.

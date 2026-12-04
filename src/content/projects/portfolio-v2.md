@@ -1,32 +1,15 @@
 ---
 title: "Portfolio v2"
-description: "A self-hosted Astro portfolio with Markdown-based project pages, Docker deployment, and private GitHub Actions deployment."
+description: "This website, built with Astro and Markdown and served from my homelab."
 category: "Frontend"
-status: "Featured"
+status: "Selected"
+context: "Personal website"
 date: "2026"
 tags: ["Astro", "TypeScript", "Tailwind CSS", "daisyUI", "Docker", "GitHub Actions"]
 repo: "https://github.com/faid0/portfolio"
-featured: true
-order: 3
+order: 11
 ---
 
-## Overview
+I wanted to be able to add project pages by writing Markdown and to host the resulting site on my own hardware. Astro builds the pages from content collections, and the site is served statically from my [homelab](/projects/homelab/).
 
-This portfolio is a rebuild of my previous GitHub Pages site.
-
-The goal is to create a faster, cleaner, more maintainable technical portfolio that is hosted on my own server.
-
-## Stack
-
-- Astro
-- TypeScript
-- Tailwind CSS
-- daisyUI
-- Markdown content collections
-- Docker
-- Caddy reverse proxy
-- GitHub Actions self-hosted runner
-
-## Deployment
-
-The public repository contains the source code. Deployment is handled by a separate private repository with a self-hosted GitHub Actions runner on my Docker VM.
+The source is public. A separate private repository handles deployment through a self-hosted GitHub Actions runner on my Docker VM, behind a Caddy reverse proxy.

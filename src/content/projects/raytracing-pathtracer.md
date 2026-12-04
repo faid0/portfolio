@@ -1,31 +1,15 @@
 ---
 title: "RayTracing PathTracer"
-description: "A compact C++ path tracing project for experimenting with rendering fundamentals."
+description: "A small C++ path tracer I wrote to understand the foundations of rendering."
 category: "Graphics"
 status: "Selected"
+context: "Graphics experiment"
 date: "2024"
-tags: ["C++", "Computer Graphics", "Ray Tracing"]
+tags: ["C++", "Computer graphics", "Path tracing"]
 repo: "https://github.com/faid0/RayTracing-PathTracer"
-featured: false
-order: 5
+order: 10
 ---
 
-## Overview
+I wrote this path tracer to see how rays turn into an image. The code follows that process from ray generation and scene intersections through material behavior, sampling, and image output.
 
-A compact C++ path tracing project focused on rendering fundamentals.
-
-## Scope
-
-The project explores the basic building blocks of a path tracer:
-
-- ray generation
-- ray-object intersections
-- material behavior
-- sampling
-- image output
-
-## Next improvements
-
-- Add rendered example images
-- Document the rendering pipeline
-- Add a short explanation of camera, material, and sampling behavior
+I’d like to add rendered examples alongside notes on the camera and sampling so it’s easier to follow the rendering pipeline.

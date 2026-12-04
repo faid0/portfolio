@@ -1,0 +1,395 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+type Kind = NonNullable<CollectionEntry<"projects">["data"]["diagram"]>;
+
+interface Props {
+  kind: Kind;
+  decorative?: boolean;
+}
+
+const { kind, decorative = false } = Astro.props;
+const descriptions: Record<Kind, string> = {
+  trajectories:
+    "A top-down road schematic with nearby vehicles and a fan of candidate trajectories, one emphasized.",
+  frontier: "A maze with an explored route, a selected frontier, and a target beyond the frontier.",
+  solvability:
+    "A traffic scene feeds a set of features into a classifier for planning solvability.",
+  rolling: "Three traffic snapshots show how a changing scene can change the next candidate path.",
+  guidance: "Peripheral indicators and a drill axis relative to its target angle.",
+  homelab:
+    "Public HTTPS passes through Caddy to Docker workloads, with storage attached to the application host.",
+};
+
+const maze = [
+  "...#...#...",
+  ".#.#.#...#.",
+  ".....#.#...",
+  "##.#.....#.",
+  "...#.#.#...",
+  ".#...#...#.",
+  "...#...#...",
+];
+const route = [
+  [0, 0],
+  [1, 0],
+  [2, 0],
+  [2, 1],
+  [2, 2],
+  [3, 2],
+  [4, 2],
+  [4, 3],
+  [5, 3],
+  [6, 3],
+];
+const frontier = [
+  [6, 2],
+  [6, 4],
+  [7, 3],
+];
+const mazeX = (column: number) => 65 + column * 36;
+const mazeY = (row: number) => 51 + row * 36;
+const gridId = `project-grid-${kind}`;
+---
+
+<svg
+  class:list={["project-diagram", kind]}
+  viewBox="0 0 640 336"
+  role={decorative ? undefined : "img"}
+  aria-hidden={decorative ? "true" : undefined}
+  aria-label={decorative ? undefined : descriptions[kind]}
+  focusable="false"
+>
+  <defs>
+    <pattern id={gridId} width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" class="diagram-grid"></path>
+    </pattern>
+  </defs>
+  <rect width="640" height="336" fill={`url(#${gridId})`}></rect>
+  <text x="605" y="31" text-anchor="end" class="diagram-label">
+    {kind === "homelab" ? "System diagram" : "Concept diagram"}
+  </text>
+  {
+    kind === "trajectories" && (
+      <g>
+        <rect x="32" y="71" width="576" height="196" rx="13" class="diagram-road" />
+        <path d="M32 135H608M32 201H608" class="diagram-dashes" />
+        <path d="M97 108L238 108 295 167 423 104 491 232" class="diagram-connections" />
+        <g class="diagram-node">
+          <>
+            <circle cx="97" cy="108" r="5" />
+            <circle cx="238" cy="108" r="5" />
+          </>
+          <>
+            <circle cx="295" cy="167" r="5" />
+            <circle cx="423" cy="104" r="5" />
+            <circle cx="491" cy="232" r="5" />
+          </>
+        </g>
+        <g class="diagram-vehicle">
+          <rect x="71" y="96" width="52" height="24" rx="7" />
+          <rect x="399" y="93" width="51" height="24" rx="7" />
+          <rect x="468" y="221" width="51" height="24" rx="7" />
+          <rect x="277" y="155" width="55" height="26" rx="7" />
+        </g>
+        <g class="diagram-candidates">
+          <path d="M145 168C230 168 276 115 358 111S483 124 567 122" />
+          <path d="M145 168C223 170 277 151 390 150S515 171 574 169" />
+          <path d="M145 168C224 170 262 212 362 225S473 238 571 248" />
+          <path d="M145 168C237 167 273 195 383 196S522 221 580 222" />
+        </g>
+        <path d="M145 168C227 167 270 198 365 184S493 154 576 163" class="diagram-route" />
+        <circle cx="576" cy="163" r="5" class="diagram-accent" />
+        <rect x="94" y="154" width="57" height="28" rx="8" class="diagram-ego" />
+        <path d="M130 160v16" class="diagram-ego-detail" />
+        <text x="43" y="57" class="diagram-label">
+          Traffic scene
+        </text>
+        <path d="M470 295h30" class="diagram-route" />
+        <text x="511" y="300" class="diagram-label">
+          Candidate
+        </text>
+      </g>
+    )
+  }
+  {
+    kind === "frontier" && (
+      <g>
+        {maze.flatMap((row, y) =>
+          [...row].map((cell, x) => (
+            <rect
+              x={mazeX(x)}
+              y={mazeY(y)}
+              width="31"
+              height="31"
+              rx="3"
+              class={cell === "#" ? "maze-wall" : "maze-cell"}
+            />
+          )),
+        )}
+        <polyline
+          points={route.map(([x, y]) => `${mazeX(x) + 15.5},${mazeY(y) + 15.5}`).join(" ")}
+          class="diagram-route"
+        />
+        {route.map(([x, y], i) => (
+          <circle
+            cx={mazeX(x) + 15.5}
+            cy={mazeY(y) + 15.5}
+            r={i === 0 ? 8 : 4}
+            class="diagram-accent"
+          />
+        ))}
+        {frontier.map(([x, y]) => (
+          <circle cx={mazeX(x) + 15.5} cy={mazeY(y) + 15.5} r="8" class="frontier-ring" />
+        ))}
+        <rect
+          x={mazeX(10) + 7.5}
+          y={mazeY(6) + 7.5}
+          width="16"
+          height="16"
+          rx="3"
+          class="diagram-target"
+        />
+        <circle cx="488" cy="109" r="5" class="diagram-accent" />
+        <text x="504" y="114" class="diagram-label">
+          Explored
+        </text>
+        <circle cx="488" cy="161" r="7" class="frontier-ring" />
+        <text x="504" y="166" class="diagram-label">
+          Frontier
+        </text>
+        <rect x="482" y="207" width="12" height="12" rx="2" class="diagram-target" />
+        <text x="504" y="218" class="diagram-label">
+          Target
+        </text>
+      </g>
+    )
+  }
+  {
+    kind === "solvability" && (
+      <g>
+        <rect x="40" y="89" width="154" height="147" rx="14" class="diagram-box" />
+        <rect x="247" y="89" width="146" height="147" rx="14" class="diagram-box" />
+        <rect x="449" y="89" width="148" height="147" rx="14" class="diagram-box" />
+        <path d="M197 162h43m-8-7 8 7-8 7m164-7h46m-8-7 8 7-8 7" class="diagram-route" />
+        <path d="M61 142h112m-112 36h112m-64-69v106m30-106v106" class="diagram-structure" />
+        <rect x="71" y="154" width="34" height="15" rx="4" class="diagram-ego" />
+        <rect x="143" y="151" width="24" height="14" rx="4" class="diagram-vehicle" />
+        {[0, 1, 2].map((row) => (
+          <g>
+            <circle cx="270" cy={130 + row * 32} r="4" class="diagram-accent" />
+            <path d={`M284 ${130 + row * 32}h${[75, 43, 61][row]}`} class="diagram-route" />
+          </g>
+        ))}
+        <path d="M473 162h32m0 0 27-29h31m-58 29 27 29h31" class="diagram-route" />
+        <circle cx="568" cy="133" r="7" class="diagram-target" />
+        <path d="M561 184l14 14m0-14-14 14" class="diagram-structure" />
+        <text x="117" y="264" text-anchor="middle" class="diagram-label">
+          Traffic scene
+        </text>
+        <text x="320" y="264" text-anchor="middle" class="diagram-label">
+          Features
+        </text>
+        <text x="523" y="264" text-anchor="middle" class="diagram-label">
+          Prediction
+        </text>
+      </g>
+    )
+  }
+  {
+    kind === "rolling" && (
+      <g>
+        {[42, 234, 426].map((x, i) => (
+          <g transform={`translate(${x} 83)`}>
+            <rect width="172" height="156" rx="12" class="diagram-box" />
+            <path d="M13 57h146M13 102h146" class="diagram-dashes" />
+            <rect x={28 + i * 18} y="72" width="36" height="17" rx="4" class="diagram-ego" />
+            <rect
+              x={99 + i * 9}
+              y={42 + i * 18}
+              width="32"
+              height="16"
+              rx="4"
+              class="diagram-vehicle"
+            />
+            <path
+              d={`M${64 + i * 18} 80C${91 + i * 10} 80 110 ${[82, 102, 117][i]} 152 ${[82, 110, 125][i]}`}
+              class="diagram-route"
+            />
+            <text x="86" y="181" text-anchor="middle" class="diagram-label">
+              {["t − 2", "t − 1", "t"][i]}
+            </text>
+          </g>
+        ))}
+        <path d="M64 295h513m-9-6 9 6-9 6" class="diagram-structure" />
+      </g>
+    )
+  }
+  {
+    kind === "guidance" && (
+      <g>
+        <path d="M124 235V157c0-59 46-105 105-105s105 46 105 105v78" class="helmet-shell" />
+        <path
+          d="M146 222v-63c0-46 36-83 83-83s83 37 83 83v63m-177 11h188"
+          class="diagram-structure"
+        />
+        <path d="M155 168c19 25 44 38 74 38s55-13 74-38" class="diagram-structure" />
+        {[0, 1, 2, 3, 4].map((i) => (
+          <circle
+            cx={171 + i * 29}
+            cy={[175, 190, 195, 190, 175][i]}
+            r="5"
+            class={i === 2 ? "diagram-target" : "diagram-accent"}
+          />
+        ))}
+        <path d="M483 252 462 67" class="diagram-dashes" />
+        <path d="M483 252 534 63" class="diagram-route" />
+        <path d="M458 147a106 106 0 0 1 54 4" class="diagram-structure" />
+        <path d="M512 124l13-47 15 4-13 47z" class="diagram-ego" />
+        <text x="229" y="267" text-anchor="middle" class="diagram-label">
+          Peripheral indicators
+        </text>
+        <text x="474" y="277" text-anchor="middle" class="diagram-label">
+          Target and drill axis
+        </text>
+      </g>
+    )
+  }
+  {
+    kind === "homelab" && (
+      <g>
+        <text x="130" y="62" text-anchor="middle" class="diagram-label">
+          HTTPS
+        </text>
+        <text x="320" y="62" text-anchor="middle" class="diagram-label">
+          Caddy
+        </text>
+        <text x="510" y="62" text-anchor="middle" class="diagram-label">
+          Docker VM
+        </text>
+        {[60, 250, 441].map((x) => (
+          <rect x={x} y="78" width="139" height="99" rx="11" class="diagram-box" />
+        ))}
+        <path
+          d="M202 128h40m-7-6 7 6-7 6m157-6h42m-7-6 7 6-7 6m76 49v41m-6-7 6 7 6-7"
+          class="diagram-route"
+        />
+        <path
+          d="M91 114h77m-56-11-20 11 20 11m36 13 20 11-20 11m-57-11h77"
+          class="diagram-structure"
+        />
+        <path d="M281 114h75m-75 29h49m5-21 22 21-22 21" class="diagram-structure" />
+        <rect x="471" y="108" width="29" height="22" rx="3" class="diagram-ego" />
+        <rect x="511" y="108" width="29" height="22" rx="3" class="diagram-ego" />
+        <rect x="471" y="136" width="29" height="22" rx="3" class="diagram-ego" />
+        <rect x="511" y="136" width="29" height="22" rx="3" class="diagram-ego" />
+        <rect x="441" y="226" width="139" height="42" rx="9" class="diagram-box" />
+        <text x="510" y="252" text-anchor="middle" class="diagram-label">
+          ZFS Storage
+        </text>
+      </g>
+    )
+  }
+</svg>
+
+<style>
+  .project-diagram {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--diagram-surface);
+  }
+  .frontier,
+  .guidance {
+    background: color-mix(in srgb, var(--diagram-surface) 85%, var(--diagram-green));
+  }
+  .solvability,
+  .rolling {
+    background: color-mix(in srgb, var(--diagram-surface) 90%, var(--diagram-violet));
+  }
+  .diagram-grid {
+    fill: none;
+    stroke: var(--diagram-grid);
+  }
+  .diagram-road {
+    fill: var(--diagram-fill);
+    stroke: var(--diagram-line);
+  }
+  .diagram-dashes {
+    fill: none;
+    stroke: var(--diagram-line);
+    stroke-width: 1.6;
+    stroke-dasharray: 9 9;
+  }
+  .diagram-connections {
+    fill: none;
+    stroke: var(--diagram-green);
+    stroke-width: 1.4;
+    stroke-dasharray: 3 6;
+    opacity: 0.75;
+  }
+  .diagram-structure {
+    fill: none;
+    stroke: var(--diagram-line);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+  .diagram-vehicle {
+    fill: var(--diagram-surface);
+    stroke: var(--diagram-ink);
+    stroke-width: 1.5;
+  }
+  .diagram-node,
+  .diagram-target {
+    fill: var(--diagram-green);
+  }
+  .diagram-ego,
+  .diagram-accent {
+    fill: var(--diagram-blue);
+  }
+  .diagram-ego-detail {
+    stroke: var(--diagram-surface);
+    stroke-width: 2;
+  }
+  .diagram-box {
+    fill: var(--diagram-surface);
+    stroke: var(--diagram-line);
+    stroke-width: 1.3;
+  }
+  .diagram-route,
+  .diagram-candidates {
+    stroke: var(--diagram-blue);
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .diagram-route {
+    stroke-width: 3.2;
+  }
+  .diagram-candidates {
+    stroke-width: 1.8;
+    opacity: 0.44;
+  }
+  .diagram-label {
+    fill: var(--diagram-ink);
+    font-family: var(--font-mono);
+    font-size: 15px;
+  }
+  .maze-wall {
+    fill: var(--diagram-line);
+  }
+  .maze-cell {
+    fill: var(--diagram-surface);
+    stroke: var(--diagram-grid);
+  }
+  .frontier-ring {
+    fill: var(--diagram-surface);
+    stroke: var(--diagram-violet);
+    stroke-width: 3;
+  }
+  .helmet-shell {
+    fill: var(--diagram-fill);
+    stroke: var(--diagram-ink);
+    stroke-width: 2.2;
+  }
+</style>

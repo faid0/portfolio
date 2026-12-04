@@ -1,18 +1,14 @@
 ---
 title: "Portfolio v1"
-description: "My previous HTML portfolio website hosted with GitHub Pages."
+description: "My first portfolio, made with HTML and CSS and hosted on GitHub Pages."
 category: "Frontend"
 status: "Archived"
+context: "Personal website"
 date: "2025"
 tags: ["HTML", "CSS", "GitHub Pages"]
 repo: "https://github.com/faid0/faid0.github.io"
 demo: "https://faid0.github.io"
-featured: false
-order: 9
+order: 12
 ---
 
-## Overview
-
-My first portfolio website.
-
-This project is now archived in favor of the new Astro-based, self-hosted portfolio.
+This was my first attempt at putting my projects on the web. I’ve kept the original site on GitHub Pages, and I now maintain the [Astro version](/projects/portfolio-v2/).

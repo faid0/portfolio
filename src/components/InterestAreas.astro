@@ -1,0 +1,174 @@
+---
+const interests = [
+  {
+    icon: "graph",
+    accent: "violet",
+    title: "Neural architectures & adaptive computation",
+    description: "Selective state updates, learned routing, and knowing when to stop.",
+    link: { label: "EventNet", href: "/projects/eventnet/" },
+  },
+  {
+    icon: "route",
+    accent: "blue",
+    title: "Machine learning & autonomous systems",
+    description: "Graph representations supporting motion planning in changing traffic scenes.",
+    link: { label: "Bachelor’s thesis", href: "/projects/criticality-aware-motion-planning/" },
+  },
+  {
+    icon: "compute",
+    accent: "teal",
+    title: "Scientific & high-performance computing",
+    description: "Surrogate modeling for expensive simulations and tracking where cost goes.",
+    link: {
+      label: "PDE surrogates seminar",
+      href: "/projects/scientific-computing-gans-vaes/",
+    },
+  },
+  {
+    icon: "interface",
+    accent: "amber",
+    title: "HCI & robust software engineering",
+    description: "Clear interfaces, intuitive cues, and maintainable systems people rely on.",
+    link: { label: "Surgical guidance helmet", href: "/projects/surgical-guidance-helmet/" },
+  },
+] as const;
+---
+
+<ul class="grid gap-x-10 gap-y-8 sm:grid-cols-2 sm:gap-y-10 lg:gap-x-16 lg:gap-y-12" role="list">
+  {
+    interests.map(({ icon, accent, title, description, link }, index) => (
+      <li
+        class:list={[
+          "interest-item relative flex flex-col border-t border-base-300 pt-6 sm:pt-7 lg:pt-8",
+          `accent-${accent}`,
+        ]}
+        data-reveal
+        style={`--reveal-delay: ${index * 60}ms`}
+      >
+        <div class="flex items-start gap-4 sm:gap-5">
+          <div class="interest-icon grid size-12 shrink-0 place-items-center rounded-2xl sm:size-14">
+            <svg
+              viewBox="0 0 32 32"
+              class="size-6 sm:size-6.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              {icon === "graph" && (
+                <>
+                  <path d="M7 16 16 7l9 9-9 9-9-9m4 0h10" />
+                  <circle cx="7" cy="16" r="2.8" fill="var(--color-base-100)" />
+                  <circle cx="16" cy="7" r="2.8" fill="var(--color-base-100)" />
+                  <circle cx="25" cy="16" r="2.8" fill="var(--color-base-100)" />
+                  <circle cx="16" cy="25" r="2.8" fill="var(--color-base-100)" />
+                </>
+              )}
+              {icon === "route" && (
+                <>
+                  <path d="M5 25h6c4.5 0 4-9 8.5-9H27M11 25c4.5 0 2.5-16 8.5-16H27m-3.5-3.5L27 9l-3.5 3.5m0 .5L27 16l-3.5 3.5" />
+                  <circle cx="5" cy="25" r="2.2" fill="var(--color-base-100)" />
+                </>
+              )}
+              {icon === "compute" && (
+                <>
+                  <rect x="8" y="8" width="16" height="16" rx="3" />
+                  <path d="M13 3v5m6-5v5m-6 16v5m6-5v5M3 13h5m-5 6h5m16-6h5m-5 6h5" />
+                  <rect x="13" y="13" width="6" height="6" rx="1" />
+                </>
+              )}
+              {icon === "interface" && (
+                <>
+                  <rect x="4.5" y="6" width="23" height="20" rx="3" />
+                  <path d="M4.5 12h23m-18 5h4.5m-4.5 4h11.5m-2-4h3.5" />
+                </>
+              )}
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h3 class="text-[1.24rem] leading-snug font-semibold tracking-[-0.025em] sm:text-[1.42rem]">
+              {title}
+            </h3>
+            <p class="meta mt-2 max-w-[46ch] text-[0.98rem] sm:text-[1.02rem]">{description}</p>
+            <a
+              href={link.href}
+              class="mt-3.5 inline-flex items-center gap-1.5 text-[0.94rem] font-medium"
+            >
+              {link.label}
+              <span class="link-arrow" aria-hidden="true">
+                →
+              </span>
+            </a>
+          </div>
+        </div>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .interest-item::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 3.5rem;
+    height: 2px;
+    background: var(--item-accent);
+    opacity: 0.65;
+  }
+
+  .accent-blue {
+    --item-accent: var(--accent-blue);
+    --item-soft: var(--accent-blue-soft);
+  }
+
+  .accent-teal {
+    --item-accent: var(--accent-teal);
+    --item-soft: var(--accent-teal-soft);
+  }
+
+  .accent-violet {
+    --item-accent: var(--accent-violet);
+    --item-soft: var(--accent-violet-soft);
+  }
+
+  .accent-amber {
+    --item-accent: var(--accent-amber);
+    --item-soft: var(--accent-amber-soft);
+  }
+
+  .interest-icon {
+    background: var(--item-soft);
+    color: var(--item-accent);
+    border: 1px solid color-mix(in srgb, var(--item-accent) 18%, transparent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .interest-item::before {
+      transition:
+        width var(--motion-medium) var(--motion-ease),
+        opacity var(--motion-fast) ease;
+    }
+
+    .interest-icon {
+      transition:
+        transform var(--motion-medium) var(--motion-ease),
+        border-color var(--motion-fast) ease;
+    }
+
+    @media (hover: hover) {
+      .interest-item:hover::before {
+        width: 100%;
+        opacity: 1;
+      }
+
+      .interest-item:hover .interest-icon {
+        transform: translateY(-2px) scale(1.05);
+        border-color: color-mix(in srgb, var(--item-accent) 45%, transparent);
+      }
+    }
+  }
+</style>

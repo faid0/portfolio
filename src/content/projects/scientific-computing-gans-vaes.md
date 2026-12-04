@@ -1,25 +1,14 @@
 ---
-title: "Scientific Computing with GANs and VAEs"
-description: "Research seminar project on generative models as surrogate models for solving complex partial differential equations."
+title: "High-Dimensional Methods in Scientific Computing"
+description: "A seminar on using generative adversarial networks and variational autoencoders as surrogate models for complex partial differential equations."
 category: "Academic"
 status: "Selected"
-date: "2026"
-tags: ["GANs", "VAEs", "Scientific Computing", "PDEs", "Research"]
-featured: false
-order: 7
+context: "Academic seminar · TUM"
+date: "2024"
+tags: ["GANs", "VAEs", "Scientific computing", "Partial differential equations"]
+order: 8
 ---
 
-## Overview
+In this seminar, I investigated how generative models might approximate the outputs of expensive scientific simulations. I focused on generative adversarial networks (GANs) and variational autoencoders (VAEs) as surrogate models for systems described by complex partial differential equations.
 
-This seminar project investigated generative models as surrogate models for complex partial differential equations.
-
-## Project scope
-
-As part of the seminar, we investigated how generative models can be used as surrogate models for complex partial differential equations.
-
-The work covered:
-
-- GANs and VAEs as generative modeling approaches
-- surrogate modeling for expensive scientific simulations
-- trade-offs between approximation quality, training complexity, and practical usefulness
-- writing the results as a seminar paper
+One question I considered was how to judge the value of an approximation when training and evaluating the surrogate also take work. I examined the trade-offs between approximation quality, training complexity, and practical use in a seminar paper.

@@ -5,50 +5,98 @@ import Navbar from "../components/Navbar.astro";
 interface Props {
   title: string;
   description?: string;
+  lang?: "en" | "de";
+  fullWidth?: boolean;
+  snapHome?: boolean;
 }
 
 const {
   title,
   description = "Portfolio of Faid Rihan, M.Sc. Informatics student and software developer based in Munich.",
+  lang = "en",
+  fullWidth = false,
+  snapHome = false,
 } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang} class:list={[snapHome && "home-snap"]}>
   <head>
     <meta charset="UTF-8" />
     <meta name="description" content={description} />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="preload"
+      href="/fonts/geist-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
     <title>{title} | Faid Rihan</title>
 
     <script is:inline>
-      const storedTheme = localStorage.getItem("theme");
-      if (storedTheme) {
-        document.documentElement.setAttribute("data-theme", storedTheme);
+      try {
+        const theme = localStorage.getItem("theme");
+        if (theme === "corporate" || theme === "dark") {
+          document.documentElement.dataset.theme = theme;
+        }
+      } catch {
+        // The CSS follows the system theme when storage is unavailable.
       }
     </script>
   </head>
 
-  <body class="min-h-screen bg-base-100 text-base-content antialiased">
+  <body class="grid min-h-svh grid-rows-[auto_1fr_auto] antialiased">
+    <a
+      href="#main-content"
+      lang="en"
+      class="sr-only z-50 rounded-md focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:border focus:border-primary focus:bg-base-200 focus:px-4 focus:py-2.5 focus:font-medium focus:shadow-md"
+      >Skip to content</a
+    >
     <Navbar />
 
-    <main class="mx-auto w-full max-w-7xl px-5 py-8 md:px-8">
+    <main
+      id="main-content"
+      tabindex="-1"
+      class:list={[fullWidth ? "flex flex-col" : "site-width py-10 sm:py-14 lg:py-16"]}
+    >
       <slot />
     </main>
 
     <footer
-      class="mx-auto max-w-7xl border-t border-base-300 px-5 py-8 text-sm text-base-content/65 md:px-8"
+      class="site-footer flex min-h-(--footer-height) items-center border-t border-base-300 bg-base-100"
     >
-      <div class="flex flex-col justify-between gap-4 md:flex-row md:items-center">
+      <div class="site-width meta flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-5">
         <p>© {new Date().getFullYear()} Faid Rihan</p>
-
-        <div class="flex flex-wrap gap-x-4 gap-y-2">
-          <a href="/impressum/" class="hover:text-primary hover:underline">Impressum</a>
-          <a href="/privacy/" class="hover:text-primary hover:underline">Privacy</a>
-          <span class="text-base-content/40">Built with Astro, Tailwind CSS and daisyUI.</span>
-        </div>
+        <nav lang="en" aria-label="Legal" class="flex flex-wrap gap-x-5 gap-y-2">
+          <a lang="de" href="/impressum/" class="py-1">Impressum</a>
+          <a href="/legal-notice/" class="py-1">Legal notice</a>
+          <a lang="de" href="/privacy/" class="py-1">Datenschutz</a>
+          <a href="/privacy-en/" class="py-1">Privacy policy</a>
+        </nav>
       </div>
     </footer>
+
+    <script>
+      const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+      const items = document.querySelectorAll("[data-reveal]");
+
+      if (motion.matches && items.length > 0 && "IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.setAttribute("data-revealed", "");
+                observer.unobserve(entry.target);
+              }
+            }
+          },
+          { rootMargin: "0px 0px -36px 0px", threshold: 0.05 },
+        );
+
+        items.forEach((item) => observer.observe(item));
+      }
+    </script>
   </body>
 </html>

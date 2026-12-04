@@ -2,121 +2,569 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 const quickFacts = [
-  ["Based in", "Munich, Germany"],
-  ["Studying", "M.Sc. Informatics at TUM"],
-  ["Background", "Software development, infrastructure, and applied ML projects"],
-  ["Languages", "German, Arabic, English, Spanish"],
-];
-
-const principles = [
-  "Understand the problem before choosing tools.",
-  "Keep systems understandable and maintainable.",
-  "Prefer simple architecture until complexity is justified.",
-  "Learn by building, running, and improving real systems.",
+  { label: "Based in", value: "Munich, Germany" },
+  { label: "Studying", value: "M.Sc. Informatics at TUM" },
+  { label: "Working", value: "Software Developer at H&D GmbH" },
+  { label: "Languages", value: "German, Arabic, English, Spanish" },
 ];
 ---
 
-<BaseLayout title="About">
-  <section class="page-section pt-8 md:pt-14">
-    <div class="grid gap-10 lg:grid-cols-[1.3fr_0.7fr] lg:items-start">
-      <div class="max-w-3xl">
-        <p class="section-label">About me</p>
-
-        <h1 class="section-title">Hi, I'm Faid.</h1>
-
-        <div class="muted mt-6 space-y-5 text-lg leading-8">
-          <p>
-            I'm an Informatics student at the Technical University of Munich and a software
-            developer based in Munich.
-          </p>
-
-          <p>
-            I like working on software that has a meaningful impact beyond the code itself. In
-            projects with municipalities in Munich and across Germany, I have worked on services
-            that connect technical implementation with real public-sector needs.
-          </p>
-
-          <p>
-            Through university projects, professional work, and personal projects, I have worked
-            across backend systems, APIs, infrastructure, autonomous systems, and scientific
-            computing. I am still exploring which direction I want to specialize in, but I enjoy
-            projects that combine solid engineering with technically challenging problems.
-          </p>
-        </div>
-
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a href="/projects/" class="btn btn-primary">View projects</a>
-          <a href="/experience/" class="btn btn-outline">Experience</a>
+<BaseLayout
+  title="About"
+  description="A personal introduction to Faid Rihan — Informatics master’s student in Munich, software developer, and what I enjoy outside university and work."
+>
+  <!-- Warm personal opening with integrated Quick Facts -->
+  <header
+    class="about-hero relative overflow-hidden rounded-2xl border border-base-300 p-6 sm:p-9 lg:p-12"
+  >
+    <div aria-hidden="true" class="about-glow pointer-events-none absolute inset-0"></div>
+    <div
+      class="relative z-10 grid gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:items-center lg:gap-12"
+    >
+      <div>
+        <p class="eyebrow">About me</p>
+        <h1 class="page-heading mt-3 text-[clamp(2.6rem,6.4vw,5rem)] leading-[1.02]">
+          Hi, I’m <span class="about-name-accent">Faid.</span>
+        </h1>
+        <p class="intro mt-4 max-w-[52ch] text-[1.06rem] leading-relaxed sm:mt-5 sm:text-[1.2rem]">
+          I’m an Informatics master’s student at the Technical University of Munich and a software
+          developer based in Munich. I enjoy building software that has a useful impact outside the
+          code itself—and keeping plenty of room for things unrelated to screens.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="/projects/" class="primary-link">
+            Projects
+            <span class="link-arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="/contact/" class="outline-link">
+            Get in touch
+            <span class="link-arrow" aria-hidden="true">→</span>
+          </a>
         </div>
       </div>
 
-      <aside class="surface-card">
-        <div class="surface-card-body">
-          <h2 class="card-title">Quick facts</h2>
-
-          <dl class="mt-4 space-y-4">
-            {
-              quickFacts.map(([label, value]) => (
-                <div>
-                  <dt class="text-sm font-medium text-base-content/60">{label}</dt>
-                  <dd class="mt-1 text-base leading-7 text-base-content/85">{value}</dd>
-                </div>
-              ))
-            }
-          </dl>
-        </div>
+      <aside
+        class="rounded-xl border border-base-300/85 bg-base-200/80 p-5 backdrop-blur-sm sm:p-6"
+        aria-label="Quick facts"
+      >
+        <dl class="grid grid-cols-1 gap-4 min-[460px]:grid-cols-2 lg:grid-cols-1">
+          {
+            quickFacts.map(({ label, value }) => (
+              <div>
+                <dt class="meta text-xs font-semibold tracking-wider uppercase">{label}</dt>
+                <dd class="mt-0.5 text-[0.97rem] font-medium text-base-content">{value}</dd>
+              </div>
+            ))
+          }
+        </dl>
       </aside>
     </div>
-  </section>
+  </header>
 
-  <section class="page-section">
-    <div class="grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
+  <!-- Personal Bento Section -->
+  <section class="mt-10 sm:mt-13" aria-labelledby="life-outside-heading">
+    <div class="mb-6 flex flex-wrap items-end justify-between gap-3" data-reveal>
       <div>
-        <p class="section-label">How I work</p>
-        <h2 class="section-title">Practical, structured, and curious.</h2>
+        <p class="eyebrow">Outside university &amp; work</p>
+        <h2 class="section-heading mt-1.5" id="life-outside-heading">Things I enjoy</h2>
       </div>
+    </div>
 
-      <div class="surface-card">
-        <div class="surface-card-body">
-          <ul class="space-y-4">
-            {
-              principles.map((principle) => (
-                <li class="flex gap-3 text-base leading-7 text-base-content/80">
-                  <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-primary" />
-                  <span>{principle}</span>
-                </li>
-              ))
-            }
-          </ul>
+    <div class="grid grid-cols-1 gap-5 md:grid-cols-6 lg:grid-cols-12">
+      <!-- 1. Reading, anime & music -->
+      <article
+        class="bento-tile bento-violet md:col-span-6 lg:col-span-7"
+        data-reveal
+        style="--reveal-delay: 0ms"
+      >
+        <div
+          class="grid h-full gap-6 sm:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] sm:items-center"
+        >
+          <div>
+            <h3
+              class="text-[1.35rem] leading-snug font-semibold tracking-[-0.025em] sm:text-[1.55rem]"
+            >
+              Reading, anime &amp; music
+            </h3>
+            <p class="mt-3 text-[0.98rem] leading-relaxed text-(--secondary-ink)">
+              I read fiction and biographies and enjoy anime and music. NEFFEX is my favorite
+              artist, and I usually gravitate toward stories that feel energetic, motivating, or
+              focused on growth.
+            </p>
+          </div>
+
+          <div class="bento-art grid place-items-center rounded-xl p-5" aria-hidden="true">
+            <svg viewBox="0 0 180 140" class="w-full max-w-[10.5rem]" fill="none">
+              <path
+                d="M24 96c18-9 44-9 66 2 22-11 48-11 66-2V40c-18-9-44-9-66 2-22-11-48-11-66-2v56Z"
+                fill="var(--color-base-200)"
+                stroke="var(--tile-accent)"
+                stroke-width="2.2"
+                stroke-linejoin="round"></path>
+              <path d="M90 42v56" stroke="var(--tile-accent)" stroke-width="2"></path>
+              <path
+                d="M38 56c12-3 26-2 38 2m-38 13c12-3 26-2 38 2m-38 13c10-2 22-2 32 1"
+                stroke="var(--tile-accent)"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                opacity="0.55"></path>
+              <g stroke="var(--tile-accent)" stroke-width="3" stroke-linecap="round">
+                <line class="eq-bar eq-1" x1="108" y1="68" x2="108" y2="54"></line>
+                <line class="eq-bar eq-2" x1="118" y1="74" x2="118" y2="46"></line>
+                <line class="eq-bar eq-3" x1="128" y1="70" x2="128" y2="51"></line>
+                <line class="eq-bar eq-4" x1="138" y1="65" x2="138" y2="57"></line>
+              </g>
+              <circle cx="148" cy="24" r="4" fill="var(--tile-accent)" opacity="0.5"></circle>
+              <circle cx="34" cy="22" r="2.5" fill="var(--tile-accent)" opacity="0.4"></circle>
+            </svg>
+          </div>
         </div>
-      </div>
+      </article>
+
+      <!-- 2. Coffee brewing -->
+      <article
+        class="bento-tile bento-amber md:col-span-6 lg:col-span-5"
+        data-reveal
+        style="--reveal-delay: 65ms"
+      >
+        <div
+          class="flex h-full flex-col-reverse items-start justify-between gap-4 min-[420px]:flex-row min-[420px]:items-center"
+        >
+          <div>
+            <h3
+              class="text-[1.35rem] leading-snug font-semibold tracking-[-0.025em] sm:text-[1.5rem]"
+            >
+              Coffee brewing
+            </h3>
+            <p class="mt-2.5 max-w-[34ch] text-[0.98rem] leading-relaxed text-(--secondary-ink)">
+              Brewing coffee is one of my favorite ways to slow down for a few minutes between
+              studying and coding.
+            </p>
+          </div>
+
+          <svg
+            viewBox="0 0 96 96"
+            class="size-18 shrink-0 min-[420px]:size-22 sm:size-24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              class="steam steam-1"
+              d="M36 28c0-6 5-7 5-13"
+              stroke="var(--tile-accent)"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              opacity="0.65"></path>
+            <path
+              class="steam steam-2"
+              d="M48 25c0-6 5-7 5-13"
+              stroke="var(--tile-accent)"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              opacity="0.85"></path>
+            <path
+              class="steam steam-3"
+              d="M60 28c0-6 5-7 5-13"
+              stroke="var(--tile-accent)"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              opacity="0.55"></path>
+            <path
+              d="M24 38h44v26a18 18 0 0 1-18 18h-8a18 18 0 0 1-18-18V38Z"
+              fill="var(--color-base-200)"
+              stroke="var(--tile-accent)"
+              stroke-width="2.3"></path>
+            <path
+              d="M68 45h7a8 8 0 0 1 0 16h-7"
+              stroke="var(--tile-accent)"
+              stroke-width="2.3"
+              stroke-linecap="round"></path>
+            <path
+              d="M29 52c8 3 18 3 34 0"
+              stroke="var(--tile-accent)"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              opacity="0.45"></path>
+            <line
+              x1="20"
+              y1="86"
+              x2="72"
+              y2="86"
+              stroke="var(--tile-accent)"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              opacity="0.55"></line>
+          </svg>
+        </div>
+      </article>
+
+      <!-- 3. Guitar & drawing -->
+      <article
+        class="bento-tile bento-rose md:col-span-3 lg:col-span-5"
+        data-reveal
+        style="--reveal-delay: 110ms"
+      >
+        <div class="flex h-full flex-col justify-between gap-5">
+          <div>
+            <h3 class="text-[1.35rem] leading-snug font-semibold tracking-[-0.025em]">
+              Guitar &amp; drawing
+            </h3>
+            <p class="mt-2.5 text-[0.97rem] leading-relaxed text-(--secondary-ink)">
+              I’m learning guitar and drawing. Practicing something hands-on and creative is a good
+              change of pace from technical work.
+            </p>
+          </div>
+
+          <div
+            class="bento-art flex items-center justify-between gap-3 rounded-xl px-4 py-3.5"
+            aria-hidden="true"
+          >
+            <svg viewBox="0 0 120 44" class="h-9 w-auto sm:h-10" fill="none">
+              <rect
+                x="4"
+                y="6"
+                width="112"
+                height="32"
+                rx="6"
+                fill="var(--color-base-200)"
+                stroke="var(--tile-accent)"
+                stroke-width="1.8"></rect>
+              <path
+                d="M32 6v32M60 6v32M88 6v32"
+                stroke="var(--tile-accent)"
+                stroke-width="1.4"
+                opacity="0.4"></path>
+              <path
+                d="M4 14h112M4 22h112M4 30h112"
+                stroke="var(--tile-accent)"
+                stroke-width="1.3"
+                opacity="0.75"></path>
+              <circle cx="46" cy="14" r="3.5" fill="var(--tile-accent)"></circle>
+              <circle cx="74" cy="22" r="3.5" fill="var(--tile-accent)"></circle>
+              <circle cx="102" cy="30" r="3.5" fill="var(--tile-accent)"></circle>
+            </svg>
+            <svg viewBox="0 0 84 44" class="h-9 w-auto sm:h-10" fill="none">
+              <path
+                d="M8 34c10-20 22-22 30-6 7 14 18 10 28-14"
+                stroke="var(--tile-accent)"
+                stroke-width="2.2"
+                stroke-linecap="round"></path>
+              <path
+                d="m64 15 10-10 4 4-10 10-5 1 1-5Z"
+                fill="var(--color-base-200)"
+                stroke="var(--tile-accent)"
+                stroke-width="1.8"
+                stroke-linejoin="round"></path>
+            </svg>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. Fitness & team sports -->
+      <article
+        class="bento-tile bento-teal md:col-span-3 lg:col-span-3"
+        data-reveal
+        style="--reveal-delay: 155ms"
+      >
+        <div class="flex h-full flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center justify-between gap-3">
+              <h3 class="text-[1.35rem] leading-snug font-semibold tracking-[-0.025em]">
+                Fitness &amp; team sports
+              </h3>
+              <svg
+                viewBox="0 0 36 36"
+                class="size-8 shrink-0 text-(--tile-accent)"
+                fill="none"
+                aria-hidden="true"
+              >
+                <circle
+                  cx="18"
+                  cy="18"
+                  r="14"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  opacity="0.35"></circle>
+                <path
+                  d="M7 22c4-7 10-10 15-8 4 1.6 6 5 7 9"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"></path>
+                <path
+                  d="M11 11c5 1 11 5 15 13"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  opacity="0.7"></path>
+              </svg>
+            </div>
+            <p class="mt-3 text-[0.97rem] leading-relaxed text-(--secondary-ink)">
+              Making time for fitness and playing team sports keeps my energy steady and clears my
+              head.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5. Technology & homelab -->
+      <article
+        class="bento-tile bento-blue md:col-span-6 lg:col-span-4"
+        data-reveal
+        style="--reveal-delay: 200ms"
+      >
+        <div class="flex h-full flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center justify-between gap-3">
+              <h3 class="text-[1.35rem] leading-snug font-semibold tracking-[-0.025em]">
+                Technology &amp; homelab
+              </h3>
+              <svg viewBox="0 0 68 38" class="h-8 w-auto shrink-0" fill="none" aria-hidden="true">
+                <rect
+                  x="2"
+                  y="3"
+                  width="64"
+                  height="14"
+                  rx="4"
+                  fill="var(--color-base-200)"
+                  stroke="var(--tile-accent)"
+                  stroke-width="1.6"></rect>
+                <rect
+                  x="2"
+                  y="21"
+                  width="64"
+                  height="14"
+                  rx="4"
+                  fill="var(--color-base-200)"
+                  stroke="var(--tile-accent)"
+                  stroke-width="1.6"></rect>
+                <circle class="led led-1" cx="12" cy="10" r="2.3" fill="var(--tile-accent)"
+                ></circle>
+                <circle cx="20" cy="10" r="2.3" fill="var(--tile-accent)" opacity="0.35"></circle>
+                <line
+                  x1="34"
+                  y1="10"
+                  x2="58"
+                  y2="10"
+                  stroke="var(--tile-accent)"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  opacity="0.5"></line>
+                <circle class="led led-2" cx="12" cy="28" r="2.3" fill="var(--accent-teal)"
+                ></circle>
+                <circle cx="20" cy="28" r="2.3" fill="var(--tile-accent)" opacity="0.35"></circle>
+                <line
+                  x1="34"
+                  y1="28"
+                  x2="58"
+                  y2="28"
+                  stroke="var(--tile-accent)"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  opacity="0.5"></line>
+              </svg>
+            </div>
+            <p class="mt-3 text-[0.97rem] leading-relaxed text-(--secondary-ink)">
+              Even in my free time I like tinkering with hardware and self-hosted services—this
+              website runs on my own homelab.
+            </p>
+          </div>
+          <div class="pt-1">
+            <a
+              href="/projects/homelab/"
+              class="inline-flex items-center gap-1.5 text-sm font-semibold"
+            >
+              Homelab setup
+              <span class="link-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 
-  <section class="page-section">
-    <div class="grid gap-6 lg:grid-cols-2">
-      <div class="surface-card">
-        <div class="surface-card-body">
-          <h2 class="card-title">What I am currently focusing on</h2>
-          <p class="muted mt-3 text-base leading-7">
-            I am continuing my Informatics studies at TUM while building a stronger profile around
-            software engineering, infrastructure, and applied machine learning. My current portfolio
-            itself is part of that: it is designed, built, deployed, and self-hosted on my own
-            setup.
-          </p>
-        </div>
-      </div>
-
-      <div class="surface-card">
-        <div class="surface-card-body">
-          <h2 class="card-title">Some personal notes</h2>
-          <p class="muted mt-3 text-base leading-7">
-            I enjoy anime, music, fiction, biographies, and team sports. NEFFEX is my favorite
-            artist, and I usually gravitate toward stories that feel energetic, motivating, or
-            focused on growth.
-          </p>
-        </div>
-      </div>
+  <!-- Simple closing navigation strip -->
+  <nav
+    aria-label="Explore more"
+    class="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-base-300 pt-7 sm:mt-13"
+    data-reveal
+  >
+    <p class="meta">Want to see what I’ve been working on, or get in touch?</p>
+    <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.96rem] font-medium">
+      <a href="/projects/" class="inline-flex items-center gap-1.5">
+        Projects
+        <span class="link-arrow" aria-hidden="true">→</span>
+      </a>
+      <a href="/experience/" class="inline-flex items-center gap-1.5">
+        Experience
+        <span class="link-arrow" aria-hidden="true">→</span>
+      </a>
+      <a href="/skills/" class="inline-flex items-center gap-1.5">
+        Skills
+        <span class="link-arrow" aria-hidden="true">→</span>
+      </a>
+      <a href="/contact/" class="inline-flex items-center gap-1.5">
+        Contact
+        <span class="link-arrow" aria-hidden="true">→</span>
+      </a>
     </div>
-  </section>
+  </nav>
 </BaseLayout>
+
+<style>
+  .about-hero {
+    background: light-dark(#f3f4fa, #151926);
+  }
+
+  .about-glow {
+    background:
+      radial-gradient(ellipse at 12% 18%, light-dark(#e5d8f899, #3b2d6385), transparent 52%),
+      radial-gradient(ellipse at 86% 24%, light-dark(#f8dfc294, #4c331c70), transparent 50%),
+      radial-gradient(ellipse at 72% 96%, light-dark(#cbe7e199, #1d424075), transparent 46%);
+  }
+
+  .about-name-accent {
+    background: linear-gradient(
+      110deg,
+      var(--color-primary) 10%,
+      var(--accent-violet) 58%,
+      var(--accent-teal) 100%
+    );
+    background-clip: text;
+    color: transparent;
+  }
+
+  .bento-tile {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1rem;
+    border: 1px solid color-mix(in srgb, var(--tile-accent) 22%, var(--color-base-300));
+    background: linear-gradient(
+      155deg,
+      color-mix(in srgb, var(--tile-soft) 50%, var(--color-base-200)) 0%,
+      var(--color-base-200) 64%
+    );
+    padding: 1.4rem;
+  }
+
+  @media (min-width: 640px) {
+    .bento-tile {
+      padding: 1.75rem;
+    }
+  }
+
+  .bento-violet {
+    --tile-accent: var(--accent-violet);
+    --tile-soft: var(--accent-violet-soft);
+  }
+
+  .bento-amber {
+    --tile-accent: var(--accent-amber);
+    --tile-soft: var(--accent-amber-soft);
+  }
+
+  .bento-rose {
+    --tile-accent: var(--accent-rose);
+    --tile-soft: var(--accent-rose-soft);
+  }
+
+  .bento-teal {
+    --tile-accent: var(--accent-teal);
+    --tile-soft: var(--accent-teal-soft);
+  }
+
+  .bento-blue {
+    --tile-accent: var(--accent-blue);
+    --tile-soft: var(--accent-blue-soft);
+  }
+
+  .bento-art {
+    background: color-mix(in srgb, var(--tile-soft) 72%, var(--color-base-100));
+    border: 1px solid color-mix(in srgb, var(--tile-accent) 18%, transparent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .bento-tile {
+      transition:
+        transform var(--motion-medium) var(--motion-ease),
+        border-color var(--motion-fast) ease,
+        box-shadow var(--motion-medium) var(--motion-ease);
+    }
+
+    @media (hover: hover) {
+      .bento-tile:hover {
+        transform: translateY(-3px);
+        border-color: color-mix(in srgb, var(--tile-accent) 55%, var(--color-base-300));
+        box-shadow: var(--surface-shadow);
+      }
+    }
+
+    .steam {
+      animation: steam-rise 3.4s ease-in-out infinite;
+    }
+
+    .steam-2 {
+      animation-delay: 0.55s;
+    }
+
+    .steam-3 {
+      animation-delay: 1.1s;
+    }
+
+    .eq-bar {
+      transform-origin: center bottom;
+      transform-box: fill-box;
+      animation: eq-bounce 2.4s ease-in-out infinite alternate;
+    }
+
+    .eq-2 {
+      animation-delay: 0.35s;
+    }
+
+    .eq-3 {
+      animation-delay: 0.7s;
+    }
+
+    .eq-4 {
+      animation-delay: 1.05s;
+    }
+
+    .led {
+      animation: led-blink 2.8s ease-in-out infinite;
+    }
+
+    .led-2 {
+      animation-delay: 1.2s;
+    }
+  }
+
+  @keyframes steam-rise {
+    0%,
+    100% {
+      transform: translateY(0);
+      opacity: 0.4;
+    }
+    50% {
+      transform: translateY(-3.5px);
+      opacity: 0.9;
+    }
+  }
+
+  @keyframes eq-bounce {
+    0% {
+      transform: scaleY(0.65);
+    }
+    100% {
+      transform: scaleY(1.1);
+    }
+  }
+
+  @keyframes led-blink {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.35;
+    }
+  }
+</style>

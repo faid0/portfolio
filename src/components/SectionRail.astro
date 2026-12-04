@@ -1,0 +1,146 @@
+---
+interface SectionItem {
+  id: string;
+  label: string;
+}
+
+interface Props {
+  sections: SectionItem[];
+}
+
+const { sections } = Astro.props;
+---
+
+<nav
+  class="section-rail fixed top-1/2 right-3 z-30 hidden -translate-y-1/2 flex-col items-end gap-2.5 min-[1340px]:flex 2xl:right-6"
+  aria-label="Homepage sections"
+>
+  {
+    sections.map(({ id, label }, index) => (
+      <a
+        href={`#${id}`}
+        class="rail-dot group relative flex size-7 items-center justify-center rounded-full no-underline"
+        aria-label={label}
+        aria-current={index === 0 ? "location" : undefined}
+        data-section-target={id}
+      >
+        <span class="rail-tooltip pointer-events-none absolute right-9 rounded-md border border-base-300 bg-base-200 px-2.5 py-1 text-xs font-medium whitespace-nowrap text-base-content opacity-0 shadow-sm">
+          {label}
+        </span>
+        <span class="rail-pip block size-2 rounded-full border border-base-300 bg-base-200" />
+      </a>
+    ))
+  }
+</nav>
+
+<style>
+  .rail-pip {
+    background: color-mix(in srgb, var(--secondary-ink) 38%, transparent);
+    border-color: color-mix(in srgb, var(--secondary-ink) 55%, transparent);
+  }
+
+  .rail-dot:is(:hover, :focus-visible) .rail-pip {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    transform: scale(1.3);
+  }
+
+  .rail-dot[aria-current="location"] .rail-pip {
+    height: 1.35rem;
+    width: 0.4rem;
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+  }
+
+  .rail-dot:is(:hover, :focus-visible) .rail-tooltip {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .rail-tooltip {
+    transform: translateX(4px);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .rail-pip {
+      transition:
+        height var(--motion-medium) var(--motion-ease),
+        width var(--motion-medium) var(--motion-ease),
+        background-color var(--motion-fast) ease,
+        border-color var(--motion-fast) ease,
+        transform var(--motion-fast) var(--motion-ease);
+    }
+
+    .rail-tooltip {
+      transition:
+        opacity var(--motion-fast) ease,
+        transform var(--motion-medium) var(--motion-ease);
+    }
+  }
+</style>
+
+<script>
+  const links = [
+    ...document.querySelectorAll<HTMLAnchorElement>(".section-rail [data-section-target]"),
+  ];
+  const sections = links
+    .map((link) => {
+      const id = link.dataset.sectionTarget;
+      const el = id ? document.getElementById(id) : null;
+      return el ? { id, el, link } : null;
+    })
+    .filter(
+      (item): item is { id: string; el: HTMLElement; link: HTMLAnchorElement } => item !== null,
+    );
+
+  if (sections.length > 0 && "IntersectionObserver" in window) {
+    const ratios = new Map<string, number>();
+
+    const setActive = (activeId: string) => {
+      for (const { id, link } of sections) {
+        if (id === activeId) {
+          link.setAttribute("aria-current", "location");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          ratios.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
+        }
+
+        let bestId = sections[0].id;
+        let bestScore = -1;
+        for (const { id, el } of sections) {
+          const ratio = ratios.get(id) ?? 0;
+          const rect = el.getBoundingClientRect();
+          const viewportCenter = window.innerHeight * 0.45;
+          const distancePenalty = Math.abs(rect.top - 68) / Math.max(window.innerHeight, 1);
+          const containsFocus = rect.top <= viewportCenter && rect.bottom >= viewportCenter ? 1 : 0;
+          const score = containsFocus * 2 + ratio - distancePenalty * 0.15;
+          if (score > bestScore) {
+            bestScore = score;
+            bestId = id;
+          }
+        }
+        setActive(bestId);
+      },
+      {
+        rootMargin: "-10% 0px -30% 0px",
+        threshold: [0, 0.15, 0.35, 0.6, 0.85],
+      },
+    );
+
+    sections.forEach(({ el }) => observer.observe(el));
+
+    links.forEach((link) => {
+      link.addEventListener("click", () => {
+        const id = link.dataset.sectionTarget;
+        if (id) setActive(id);
+      });
+    });
+  }
+</script>
